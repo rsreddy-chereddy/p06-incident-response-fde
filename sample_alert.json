@@ -1,0 +1,10 @@
+{
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {"alertname": "PostgresTooManyConnections", "service": "payments-api", "severity": "critical"},
+      "annotations": {"summary": "Payments API: too many connections / connection pool timeout",
+                      "description": "5xx rate 7% for 10m, pool wait > 30s"}
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aicommon"
+version = "0.1.0"
+description = "Shared building blocks for the 13 GenAI end-to-end projects"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "langchain-core>=0.3",
+  "langchain-text-splitters>=0.3",
+  "structlog>=24.1",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=0.2"]
+vertex = ["langchain-google-vertexai>=2.0"]
+databricks = ["databricks-langchain>=0.1"]
+all = ["langchain-openai>=0.2", "langchain-google-vertexai>=2.0", "databricks-langchain>=0.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

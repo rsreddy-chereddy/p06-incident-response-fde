@@ -1,0 +1,38 @@
+# DigitalOcean App Platform spec: doctl apps create --spec .do/app.yaml
+name: incident-copilot
+region: blr
+services:
+  - name: api
+    github:
+      repo: YOUR_GITHUB_USER/genai-e2e-projects
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    source_dir: /
+    http_port: 8080
+    instance_size_slug: apps-s-1vcpu-1gb
+    instance_count: 1
+    health_check:
+      http_path: /health
+    envs:
+      - key: LLM_PROVIDER
+        value: openai
+      - key: LLM_MODEL
+        value: gpt-4o-mini
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: ${incidents-db.DATABASE_URL}
+      - key: OPENAI_API_KEY
+        type: SECRET
+        value: CHANGE_ME
+      - key: WEBHOOK_TOKEN
+        type: SECRET
+        value: CHANGE_ME
+      - key: SLACK_WEBHOOK_URL
+        type: SECRET
+        value: ""
+databases:
+  - name: incidents-db
+    engine: PG
+    version: "16"
+    production: false

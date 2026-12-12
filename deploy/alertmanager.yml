@@ -1,0 +1,14 @@
+# Point Prometheus Alertmanager at the copilot
+route:
+  receiver: incident-copilot
+  group_by: [alertname, service]
+  group_wait: 30s
+receivers:
+  - name: incident-copilot
+    webhook_configs:
+      - url: https://incidents.example.com/webhook/alertmanager
+        send_resolved: true
+        http_config:
+          authorization:
+            type: Bearer
+            credentials: CHANGE_ME_WEBHOOK_TOKEN
