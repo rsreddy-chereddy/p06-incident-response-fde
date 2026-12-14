@@ -1,5 +1,5 @@
 # Alternative to App Platform: one Droplet with Docker. Caddy gets a Let's Encrypt certificate for DOMAIN.
-# On the droplet: git clone ... && cd genai-e2e-projects && \
+# On the droplet: git clone https://github.com/rsreddy-chereddy/p06-incident-response-fde && cd p06-incident-response-fde && \
 #   DOMAIN=incidents.example.com docker compose -f deploy/docker-compose.droplet.yml up -d --build
 services:
   api:

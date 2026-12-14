@@ -4,7 +4,7 @@ region: blr
 services:
   - name: api
     github:
-      repo: YOUR_GITHUB_USER/genai-e2e-projects
+      repo: rsreddy-chereddy/p06-incident-response-fde
       branch: main
       deploy_on_push: true
     dockerfile_path: Dockerfile
